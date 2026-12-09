@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcelo Leal Portfolio</title>
+<meta name="claude:search" content="Portfolio site of an AI product engineer with case studies of AI sales agents, automation APIs, learning platforms and internal tools. Each case shows a demo video or screenshots, results in numbers, what was built and the tech stack. Reads like a personal developer portfolio or case-study site.">
+<link rel="canonical" href="https://marceloleal.tech/">
+<meta name="description" content="Marcelo Leal, AI Product Engineer. Case studies of AI sales agents, automation APIs, learning platforms and internal tools, with results in numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marceloleal.tech/">
+<meta property="og:title" content="Marcelo Leal, AI Product Engineer">
+<meta property="og:description" content="I scope, build and measure AI products and automations. Case studies with demos, results and stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a calm, exact case-study portfolio a US hiring manager scans in a minute
+   IDEA a scientific plate: one large figure of the systems that ran a school, with callouts, then one plate per case
+   PICTURE the route from lead to certificate, each station labelled with the system that runs it and its key number
+   COLOUR white ground, ink, prussian blue leading, carmine for the numbers that matter
+   TYPE Literata 600 for titles and figures, Inter for text
+   LAYOUT laptop: title column left, route plate right; phone: title, route, figures stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--soft:light-dark(#545b68,#a7afbd);--rule:light-dark(#dde1e8,#2a303a);--panel:light-dark(#f3f6fa,#161b22);--pr:light-dark(#0b4f8a,#79b2ea);--cr:light-dark(#c1121f,#ff6b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.fig-n{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--pr)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font:600 18px Literata,Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
+.top nav a:hover{color:var(--pr)}
+</style>
+<header class="top"><div class="wrap">
+<a class="brand" href="#top">Marcelo Leal</a>
+<nav><a href="#work">Work</a><a href="#how">How I build</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p.lead{font-size:17px;color:var(--soft);max-width:34em;margin:18px 0 22px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-top:1px solid var(--rule);padding-top:20px}
+.facts b{display:block;font:700 clamp(26px,3vw,34px)/1 Literata,Georgia,serif;color:var(--cr);white-space:nowrap}
+.facts span{font-size:14px;color:var(--soft)}
+.plate{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:clamp(18px,2.4vw,28px)}
+.plate h2{font-size:21px;margin-bottom:4px}
+.plate .cap{font-size:14px;color:var(--soft);margin:0 0 16px}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--pr)}
+.route li{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:9px 0}
+.route li+li{border-top:1px dashed var(--rule)}
+.route .dot{width:26px;height:26px;border-radius:50%;background:var(--bg);border:4px solid var(--pr);position:relative;z-index:1}
+.route .step{font-size:13px;color:var(--soft);line-height:1.3}
+.route .sys{font-weight:600;color:var(--ink);text-decoration:none;display:block;line-height:1.3}
+.route .sys:hover{color:var(--pr);text-decoration:underline}
+.route .num{font:700 17px Literata,Georgia,serif;color:var(--cr);text-align:right;white-space:nowrap}
+.route .num small{display:block;font:400 12px Inter,sans-serif;color:var(--soft)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.route li{grid-template-columns:28px minmax(0,1fr)}.route .num{grid-column:2;text-align:left}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+<div>
+<h1>I scope, build and measure AI products and automations.</h1>
+<p class="lead">I'm Marcelo Leal, an AI Product Engineer. Over the last three years I led the software that runs Harve, a three-campus tech school in Brazil: from the AI agent that answers leads on WhatsApp to the platform that writes the lessons. Python and data on the backend, product decisions made with real usage numbers. Based in Brazil, UTC-3, with full overlap with US Eastern hours.</p>
+<div class="facts">
+<div><b>US$0.10</b><span>AI cost per sales deal, tracked per feature</span></div>
+<div><b>73%</b><span>of the AI SDR's suggested replies sent to leads</span></div>
+<div><b>36</b><span>Airflow DAGs that replaced a paid Zapier plan</span></div>
+<div><b>516</b><span>course decks compiled by 116 instructors</span></div>
+</div>
+</div>
+<figure class="plate" style="margin:0">
+<h2>One school, run end to end by software I led</h2>
+<p class="cap">Each step of a student's journey and the system behind it.</p>
+<ol class="route">
+<li><span class="dot"></span><span><span class="step">Lead arrives and is qualified</span><a class="sys" href="#chatmetric">ChatMetric, AI sales CRM</a></span><span class="num">5,200+<small>deals in 2026</small></span></li>
+<li><span class="dot"></span><span><span class="step">Billing, contract, notices</span><a class="sys" href="#microservices">Automation API + Airflow</a></span><span class="num">39<small>endpoints</small></span></li>
+<li><span class="dot"></span><span><span class="step">Classes planned by demand</span><a class="sys" href="#planning">Sales &amp; Planning Dashboard</a></span><span class="num">29K<small>deals analyzed</small></span></li>
+<li><span class="dot"></span><span><span class="step">Cohorts, rooms, instructors</span><a class="sys" href="#operations">Operations platform</a></span><span class="num">2,600+<small>lessons scheduled</small></span></li>
+<li><span class="dot"></span><span><span class="step">Course materials versioned</span><a class="sys" href="#facilitator">Facilitator Tool</a></span><span class="num">14,564<small>content versions</small></span></li>
+<li><span class="dot"></span><span><span class="step">Lessons generated with AI</span><a class="sys" href="#trilhas">Harve Trilhas</a></span><span class="num">~2,100<small>automated tests</small></span></li>
+<li><span class="dot"></span><span><span class="step">The team's daily work</span><a class="sys" href="#tasks">Harve Tasks</a></span><span class="num">40,041<small>tasks</small></span></li>
+</ol>
+</figure>
+</div></section>
+
+<style>
+.case{border-top:1px solid var(--rule);padding:clamp(36px,5vw,72px) 0}
+.case:nth-of-type(even){background:var(--panel)}
+.case .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:22px}
+.case h2{font-size:clamp(28px,3.4vw,40px)}
+.case .sub{font-size:17px;color:var(--soft);margin:10px 0 0;max-width:46em}
+.meta{font-size:14px;color:var(--soft);text-align:right}
+.meta b{color:var(--ink);font-weight:600;display:block}
+.body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.media video,.media>img{width:100%;border-radius:6px;border:1px solid var(--rule);background:#000}
+.media>img{background:#fff;cursor:zoom-in}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:0 0 20px;padding:0;list-style:none}
+.results li{border-left:4px solid var(--cr);padding:2px 0 2px 12px}
+.results b{display:block;font:700 clamp(22px,2.4vw,28px)/1.1 Literata,Georgia,serif;white-space:nowrap}
+.results span{font-size:14px;color:var(--soft);line-height:1.4;display:block}
+.built{margin:0;padding-left:18px}
+.built li{margin-bottom:8px}
+.built strong{font-weight:600}
+.role{font-size:15px;margin:16px 0 0;padding:12px 14px;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.tech li{font-size:13px;padding:3px 9px;border:1px solid var(--rule);border-radius:99px;background:var(--bg)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;margin-top:22px}
+.gal figure{flex:0 0 min(440px,82%);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--rule);cursor:zoom-in;background:#fff}
+.gal figcaption,.media figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+@media(max-width:860px){.body{grid-template-columns:minmax(0,1fr)}.case .head{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}}
+</style>
+<main id="work">
+
+<section class="case" id="chatmetric"><div class="wrap">
+<div class="head"><div><h2>ChatMetric: an AI sales CRM for WhatsApp</h2><p class="sub">Consultative sales teams lose leads because they can't answer, qualify and follow up on hundreds of WhatsApp conversations at once. ChatMetric puts CRM, WhatsApp and AI agents in one place, and it ran Harve's entire 2026 sales operation.</p></div>
+<p class="meta"><b>Product Engineer, lead developer</b>Oct 2025 – present · live since Apr 2026</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><video controls preload="metadata" playsinline poster="media/chatmetric-poster.jpg" src="media/chatmetric.mp4"></video><figcaption>60-second walkthrough: pipeline, reports, AI SDR and the divergence review.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>5,200+</b><span>deals and 120,000+ messages handled by 3–4 reps</span></li>
+<li><b>40%</b><span>reply rate within 72h to AI-written follow-ups</span></li>
+<li><b>73%</b><span>of AI SDR suggestions sent, over half unedited</span></li>
+<li><b>&lt;US$0.10</b><span>AI cost per deal (~31,000 calls, ~US$300)</span></li>
+</ul>
+<ul class="built">
+<li><strong>AI SDR with a human in the loop:</strong> a classifier routes each lead message to the right agent (questions, objections, negotiation, funnel stage); the rep approves, edits or records it as audio.</li>
+<li><strong>Automation:</strong> AI-written welcome messages and progressive follow-ups, with a send queue that protects the WhatsApp number. 38% of the year's 366 sales involved a lead replying to one of them.</li>
+<li><strong>Improvement loop:</strong> every rep edit becomes a reviewed "divergence" that turns into a new prompt rule, reviewed weekly.</li>
+</ul>
+<p class="role">I designed the product and wrote ~80% of ~1,600 commits in a team of four developers.</p>
+<ul class="tech"><li>Python / FastAPI</li><li>MySQL</li><li>Next.js / TypeScript</li><li>AWS EC2</li><li>GitHub Actions</li><li>WhatsApp Evolution + Cloud API</li><li>Claude</li><li>OpenAI</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/chatmetric-divergences.jpg" alt="Divergence review: what the lead said, what the AI suggested and what the rep sent" loading="lazy"><figcaption>Divergence review: lead message, AI suggestion and what the rep sent (names blurred).</figcaption></figure>
+<figure><img src="media/chatmetric-reports.jpg" alt="ChatMetric reports with follow-up, win/loss and lead quality tabs" loading="lazy"><figcaption>Reports: follow-up speed, win/loss and lead quality.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="microservices"><div class="wrap">
+<div class="head"><div><h2>Replacing Zapier with an automation API and Airflow</h2><p class="sub">Harve's operation ran on a paid Zapier plan, with data spread across CRM, ERP, spreadsheets and email. I replaced it with an in-house API and Airflow, so each event (lead created, contract signed, class finished) triggers everything after it.</p></div>
+<p class="meta"><b>Architect and developer, then Tech Lead</b>Oct 2024 – present · in production</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><img src="media/microservices-architecture.png" alt="Architecture: triggers on the left, the FastAPI service with sales, finance and academic modules in the middle, integrations on the right"><figcaption>Events enter through one API that drives every other system.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>39</b><span>endpoints across sales, finance and academics</span></li>
+<li><b>36</b><span>Airflow DAGs on AWS</span></li>
+<li><b>12</b><span>external services integrated</span></li>
+<li><b>147 of 148</b><span>leads recovered after a CRM token failure</span></li>
+</ul>
+<ul class="built">
+<li><strong>Lead to certificate without retyping:</strong> lead qualification and routing, monthly billing and collections, instructor payments and receipts, contracts, class notices and certificates.</li>
+<li><strong>Reliability:</strong> webhooks answer instantly and process in the background so providers never disable them; retries, API-key middleware, Pydantic validation, per-lead structured logs in Google Cloud Logging.</li>
+<li><strong>Incident recovery:</strong> the webhook logic was reusable, so one script replayed the queue and recovered 99.3% of affected leads.</li>
+</ul>
+<p class="role">I wrote the code myself through 2025 (~16.6K lines of Python, 321 commits); since 2026 I lead it as Tech Lead with AI-assisted implementation.</p>
+<ul class="tech"><li>Python 3.12</li><li>FastAPI</li><li>SQLAlchemy</li><li>MySQL</li><li>Apache Airflow</li><li>AWS</li><li>Heroku</li><li>Google Cloud Logging</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/microservices-airflow.jpg" alt="Airflow DAG list with 36 DAGs, 34 active, none failed" loading="lazy"><figcaption>Airflow: 36 DAGs, none failing at capture time.</figcaption></figure>
+<figure><img src="media/microservices-endpoints.png" alt="The 39 endpoints grouped by area" loading="lazy"><figcaption>The 39 endpoints by area; dots mark webhooks.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="facilitator"><div class="wrap">
+<div class="head"><div><h2>Facilitator Tool: course materials, versioned and compiled</h2><p class="sub">Each module is taught by different instructors who adapt a standard kit. Before this tool they copied files in Google Drive: nobody knew who changed what, and good changes never reached the standard. Now every change is versioned, reviewed and compiled into the final deck and PDF in one click.</p></div>
+<p class="meta"><b>Product Owner, team of 8 developers</b>Oct 2023 – present · in production</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><video controls preload="metadata" playsinline poster="media/facilitator-poster.jpg" src="media/facilitator.mp4"></video><figcaption>An instructor reorders topics, compiles the module and compares it with the standard.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>58 → 266</b><span>materials published per year, 2024 to 2026</span></li>
+<li><b>27 → 73</b><span>instructors publishing per year</span></li>
+<li><b>14,564</b><span>content versions by 107 instructors</span></li>
+<li><b>4.71 / 5</b><span>student CSAT in 2026, up from 4.64 in 2023</span></li>
+</ul>
+<ul class="built">
+<li><strong>Lesson builder:</strong> drag and drop to pick and reorder each class's topics, using the standard version or the instructor's own.</li>
+<li><strong>One-click compilation</strong> into a single Google Slides deck (cover, module overview, per-class summary) plus the PDF for students.</li>
+<li><strong>Version control and approval:</strong> history, side-by-side comparison, coordinator approval, promotion of a good version to the new standard, and sync alerts.</li>
+<li><strong>Product calls:</strong> core flow first; then, as usage grew, background compilation, connection pooling, Drive cleanup and a phased security migration.</li>
+</ul>
+<p class="role">I owned discovery, scope and prioritization; the development team wrote the code.</p>
+<ul class="tech"><li>React</li><li>Python / Flask</li><li>MySQL (AWS RDS)</li><li>Google Drive + Slides APIs</li><li>Heroku</li><li>GitHub Actions</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/facilitator-adoption.png" alt="Bar chart of instructors compiling per month, 2023 to 2026" loading="lazy"><figcaption>Instructors compiling per month: average 3.2 in 2023, 14.4 in 2026.</figcaption></figure>
+<figure><img src="media/facilitator-csat.png" alt="Line chart of yearly student CSAT, 4.64 in 2023 to 4.71 in 2026" loading="lazy"><figcaption>Yearly student CSAT (weighted average, 1–5).</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="trilhas"><div class="wrap">
+<div class="head"><div><h2>Harve Trilhas: a generative-AI learning platform</h2><p class="sub">Turns a topic and a learning objective into a complete lesson: the teacher's slides, a narrated version and story-based learning paths students take on their phones.</p></div>
+<p class="meta"><b>Product Engineer</b>Sep 2026 – present · pilot in production</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><video controls preload="metadata" playsinline poster="media/trilhas-poster.jpg" src="media/trilhas.mp4"></video><figcaption>How it works: adapting the deck, starting the class, sync, questions, time and gamification.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>~2,100</b><span>automated tests, continuous deploy on AWS</span></li>
+<li><b>Staged</b><span>concept map and plan before any text is written</span></li>
+</ul>
+<ul class="built">
+<li><strong>Lesson generation in stages:</strong> the AI writes structured JSON blocks, never HTML; a custom renderer keeps the look consistent, and validators enforce teaching rules (a question before each explanation, no concept used before it's introduced).</li>
+<li><strong>Code examples</strong> run in an isolated sandbox before a lesson ships.</li>
+<li><strong>Live classes:</strong> real-time teacher–student sync, class time management, narration in the teacher's voice and AI-assisted editing with version control.</li>
+<li><strong>Microlearning paths</strong> with characters, XP and decisions with consequences.</li>
+</ul>
+<p class="role">I defined the product and learning method and built it with AI coding agents. Learning metrics are still being collected.</p>
+<ul class="tech"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>SQLAlchemy</li><li>Redis</li><li>HTMX</li><li>PWA</li><li>Claude</li><li>ElevenLabs</li><li>Gemini</li><li>AWS</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/trilhas-validators.jpg" alt="Deck page with the pedagogical validator report" loading="lazy"><figcaption>Validator report flagging checkpoints that use concepts the slides never taught.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="operations"><div class="wrap">
+<div class="head"><div><h2>The operations platform behind a three-campus school</h2><p class="sub">Enrollments, cohort scheduling, instructors, mentoring, student messages and marketing goals, on a MySQL database with 8 years of history (~3,400 students, 450+ cohorts).</p></div>
+<p class="meta"><b>Product Engineer &amp; Team Lead, 5 engineers</b>Apr 2025 – present · used daily</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><img src="media/ops-cohorts.jpg" alt="Cohort page with generated lessons by module, date and room"><figcaption>Scheduling engine: lessons generated by course module, date and room.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>2,600+</b><span>lessons scheduled across 3 campuses</span></li>
+<li><b>13</b><span>staff use it daily (350–600 actions a month)</span></li>
+<li><b>~600</b><span>instructor payment cycles automated</span></li>
+<li><b>0</b><span>downtime fixing a 94-enrollment sync bug</span></li>
+</ul>
+<ul class="built">
+<li><strong>Marketing goals:</strong> cohort targets, closed enrollments, CAC and conversion turned into media budget, lead targets and revenue goals per campus over 90 days.</li>
+<li><strong>Student workflows:</strong> refund calculator with contract rules, mentoring credits (550+ sessions), SendGrid email, Telegram messages.</li>
+<li><strong>Release gate:</strong> I reviewed most pull requests and gave the final business sign-off before each release.</li>
+</ul>
+<ul class="tech"><li>Python</li><li>Django</li><li>MySQL (AWS RDS)</li><li>pandas</li><li>SendGrid</li><li>GitHub Actions</li><li>AWS EC2</li><li>Nginx</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/ops-goals.jpg" alt="Marketing goals per campus with CAC and revenue targets" loading="lazy"><figcaption>Marketing goals per campus.</figcaption></figure>
+<figure><img src="media/ops-room-map.jpg" alt="Room map report generated for 120 days" loading="lazy"><figcaption>Room map generated for the next 120 days.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="planning"><div class="wrap">
+<div class="head"><div><h2>Sales &amp; Planning Dashboard: when to open the next class</h2><p class="sub">One view of CRM, finance (Nibo ERP) and academic data for management, plus a recommendation engine that forecasts enrollment before a class is scheduled.</p></div>
+<p class="meta"><b>Product Engineer &amp; Team Lead, with one developer</b>Jul 2026 – present · in production</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><img src="media/planning-recommendations.jpg" alt="Class recommendations with score, past cohorts and forecast students"><figcaption>Recommendations score each possible class from past cohorts and sales speed.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>29K+</b><span>CRM deals consolidated (2019–2026)</span></li>
+<li><b>10</b><span>API modules over two MySQL databases</span></li>
+<li><b>458</b><span>classes and 8.1K lessons in view</span></li>
+</ul>
+<ul class="built">
+<li><strong>Forecast engine:</strong> predicts enrollment from historical sales speed in 10-day windows, accounting for room occupancy, holidays, minimum gap between classes and minimum viable class size.</li>
+<li><strong>KPIs:</strong> revenue, conversion, CAC, NPS, delinquency and revenue forecast.</li>
+<li><strong>Frontend:</strong> 9 React screens with campus and period filters and settings the team edits itself.</li>
+</ul>
+<ul class="tech"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>MySQL (AWS RDS)</li><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Recharts</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/planning-kpis.jpg" alt="Marketing KPI screen with funnel and media thermometer" loading="lazy"><figcaption>Marketing KPIs with a funnel check at each stage.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="case" id="tasks"><div class="wrap">
+<div class="head"><div><h2>Harve Tasks: an in-house task manager that replaced Asana</h2><p class="sub">Built around how people actually worked: interviews showed the first thing staff check each morning is today's tasks on a calendar, and that HR, Finance and IT each run their own pipelines.</p></div>
+<p class="meta"><b>Product Owner (no code)</b>Jul – Nov 2026 · in production</p></div>
+<div class="body">
+<figure class="media" style="margin:0"><img src="media/tasks-calendar.jpg" alt="Weekly calendar view of tasks"><figcaption>Weekly calendar, the view interviews showed people open first.</figcaption></figure>
+<div>
+<ul class="results">
+<li><b>15</b><span>staff using it</span></li>
+<li><b>40,041</b><span>tasks in the system</span></li>
+<li><b>~4 months</b><span>from discovery to production</span></li>
+</ul>
+<ul class="built">
+<li><strong>Discovery:</strong> staff interviews set the core (weekly calendar, "My tasks", per-project stages, templates, recurrence, delegation tracking).</li>
+<li><strong>Low-code records module:</strong> user-built forms with validated fields and record links that trigger task templates, such as employee onboarding.</li>
+<li><strong>Migration</strong> from Asana and spreadsheets; real-time notifications over WebSocket.</li>
+</ul>
+<ul class="tech"><li>FastAPI</li><li>MySQL</li><li>Next.js</li><li>React 19</li><li>TypeScript</li><li>WebSocket</li></ul>
+</div></div>
+<div class="gal">
+<figure><img src="media/tasks-records.jpg" alt="Form builder for a custom record type" loading="lazy"><figcaption>Records module: users build their own forms.</figcaption></figure>
+</div>
+</div></section>
+</main>
+
+<style>
+.how{border-top:1px solid var(--rule);padding:clamp(36px,5vw,72px) 0}
+.how h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:10px}
+.how p{color:var(--soft);max-width:46em;margin:0 0 20px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td:first-child{font-weight:600}
+.also{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:16px}
+.also div{border:1px solid var(--rule);border-radius:6px;padding:14px 16px;background:var(--panel)}
+.also b{display:block;margin-bottom:4px}
+.also span{font-size:14px;color:var(--soft)}
+</style>
+<section class="how" id="how"><div class="wrap">
+<h2>How I build</h2>
+<p>I own the product, the architecture and the backend, and I use AI coding agents to ship faster. Every AI-written line is reviewed against my specs and tests. I also come from the business side: I have run the sales, marketing and operations that these systems serve, so I build for the number the business cares about.</p>
+<div class="tbl"><table>
+<thead><tr><th>Area</th><th>Level</th><th>How I work</th></tr></thead>
+<tbody>
+<tr><td>Python and backend</td><td>Expert</td><td>Design and write APIs, data models and integrations; review all AI-generated code</td></tr>
+<tr><td>SQL and data</td><td>Expert</td><td>MySQL, PostgreSQL, ETL and BI: schemas, queries and pipelines</td></tr>
+<tr><td>AI in production</td><td>Expert</td><td>Agents with a human in the loop, RAG, prompt-improvement loops from user edits, AI cost tracked per feature (Claude, OpenAI, ElevenLabs)</td></tr>
+<tr><td>Automation and integrations</td><td>Expert</td><td>n8n, Airflow, webhooks and REST APIs across CRM, ERP, payments, e-signature and WhatsApp; replaced paid SaaS glue (Zapier, Asana) with in-house systems</td></tr>
+<tr><td>Business and growth</td><td>20 years</td><td>Co-founded and ran a three-campus school since 2017 (revenue up 507% from 2020 to 2025) and a digital agency that served 500+ clients: sales process, CRM, funnels, CAC, Meta and Google Ads</td></tr>
+<tr><td>Frontend</td><td>Working knowledge</td><td>React, Next.js, HTMX: I set usability and performance requirements; implementation is AI-assisted</td></tr>
+<tr><td>Product</td><td>Daily practice</td><td>Discovery interviews, scoping into MVPs, prioritization by usage data</td></tr>
+</tbody></table></div>
+<div class="also">
+<div><b>AI video builder</b><span>Turns raw takes and a script into edited short videos: local Whisper transcription, take matching, ffmpeg cuts, captions and AI music. In development.</span></div>
+<div><b>Landing page generator</b><span>Generates pages from a brief, with per-section analytics for conversion work. In development.</span></div>
+</div>
+</div></section>
+
+<style>
+.contact{background:var(--pr);color:#fff;padding:clamp(36px,5vw,64px) 0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.contact h2{font-size:clamp(28px,3.4vw,40px)}
+.contact p{margin:10px 0 0;opacity:.9;max-width:40em}
+.btn{display:inline-block;background:#fff;color:#0b4f8a;font-weight:600;text-decoration:none;padding:13px 22px;border-radius:6px;white-space:nowrap}
+.btn:focus-visible{outline:3px solid #ff6b74;outline-offset:2px}
+footer{padding:18px 0;font-size:13px;color:var(--soft)}
+@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+<div><h2>Have an AI product or automation to ship?</h2><p>I work on projects for US teams and agencies: AI agents, automation replacing SaaS glue, internal tools and data products.</p></div>
+<a class="btn" href="https://www.linkedin.com/in/marcelo-trigo-0280a031/">Message me on LinkedIn</a>
+</div></section>
+<footer><div class="wrap">Marcelo Leal · <a href="https://marceloleal.tech/">marceloleal.tech</a> · Curitiba, Brazil · UTC-3 · Screens show real production systems; personal data is blurred.</div></footer>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(8,10,14,.85)}
+dialog img{max-width:96vw;max-height:88vh;border-radius:6px;background:#fff}
+dialog button{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;font-size:22px;cursor:pointer;background:#fff;color:#10131a}
+</style>
+<dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""></dialog>
+<script>
+{
+const lb=document.getElementById('lb');
+const im=lb.querySelector('img');
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.matches('.gal img,.media>img')){im.src=t.src;im.alt=t.alt;try{lb.showModal()}catch(_){}}
+  else if(t===lb||t.closest('#lb button')){lb.close()}
+});
+}
+</script>
+</body>
+</html>

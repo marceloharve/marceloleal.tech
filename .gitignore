@@ -1,0 +1,6 @@
+# Raw screenshots and videos stay out of the public repo (they hold unblurred personal data)
+raw/
+*.mov
+.DS_Store
+Thumbs.db
+.vscode/
