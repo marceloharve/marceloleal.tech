@@ -13,6 +13,7 @@ Portfolio site of Marcelo Leal, AI Product Engineer, for US clients and agencies
 ## Rules
 
 - Facts come from the Google Doc "Cases Marcelo Leal" (source of truth). Don't add numbers or claims that aren't there.
+- Copy focuses on Marcelo's skills (automation, technology, people). Never name Harve or present the cases as one company's systems: no "the school", "Harve X" product names, or a single customer journey tying the cases together.
 - Be exact about role: say when Marcelo was Product Owner and didn't write the code, and when code was AI-assisted.
 - Every screenshot or video must have names, phones and personal values of students, leads and staff blurred (LGPD), and the browser bar cropped. Raw files go in `raw/`, which is git-ignored.
 - Images: JPG/PNG up to 1600px wide. Videos: H.264, 1280px, CRF 28, `-movflags +faststart`, with a poster frame.
