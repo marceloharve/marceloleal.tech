@@ -22,5 +22,4 @@ Portfolio site of Marcelo Leal, AI Product Engineer, for US clients and agencies
 ## Open items
 
 - Blur personal names in the videos: ChatMetric ~0:45 onward, Facilitator Tool ~0:30 onward, Trilhas ~0:54.
-- Add a professional email (e.g. at marceloleal.tech) next to the LinkedIn button.
 - Missing media: AI video builder before/after video, Harve Tasks discovery page.

@@ -24,4 +24,3 @@ Portfolio site of Marcelo Leal, AI Product Engineer. Static HTML: one page (`ind
 ## Open items
 
 - Videos still show personal names at a few moments (ChatMetric ~0:45 onward, Facilitator Tool ~0:30 onward, Trilhas ~0:54). Blur before making the site public.
-- Contact goes to LinkedIn only; add the professional email when it exists.
